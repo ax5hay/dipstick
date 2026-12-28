@@ -1,6 +1,7 @@
 /* The page: one display with four screens, set in a cockpit or on its own, and the co-driver. */
 import { CheckupView } from "./checkup.js";
 import { CoDriver } from "./codriver.js";
+import { revColor } from "./drive.js";
 import { advance, ask, current, label, listen, live, number, open, page, past, play, red, says, seek, stale, text, unit } from "./data.js";
 import { $, button, keep, load, make, put } from "./dom.js";
 import { fmt } from "./meaning.js";
@@ -19,7 +20,11 @@ const tabs = screens.map((s, i) => button("", s.title, () => go(i))); $("tabs").
 function go(i) { screen = i; screens.forEach((s, n) => { s.el.hidden = n !== i; }); tabs.forEach((b, n) => { if (n === i) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); screens[i].resize?.(); refresh(); }
 
 const instruments = DIALS.map(([name, top]) => { const v = make("output"), u = make("small"), i = make("i"), p = make("p"), el = make("div", name === "Engine speed" ? "tile rev" : "tile", make("h3", "", label(name)), make("div", "figure", v, u), make("div", "bar", i), p); $("instruments").append(el); return { name, top, v, u, i, p, el }; });
-function tiles() { for (const { name, top, v, u, i, p, el } of instruments) { const n = number(name, current); el.hidden = number(name) === null; put(v, n === null ? "–" : name === "Engine speed" ? fmt(Math.round(n / 10) * 10) : text(name)); put(u, unit(name)); put(p, stale() ? "" : says(name)[1]); i.style.transform = `scaleX(${Math.max(0, Math.min(1, (n ?? 0) / (top ?? red().top)))})`; i.style.background = name === "Engine speed" && n >= red().red ? "var(--bad)" : name === "Engine speed" ? "var(--cold)" : tint(name); } }
+function tiles() { for (const { name, top, v, u, i, p, el } of instruments) { const n = number(name, current); el.hidden = number(name) === null; put(v, n === null ? "–" : name === "Engine speed" ? fmt(Math.round(n / 10) * 10) : text(name)); put(u, unit(name)); put(p, stale() ? "" : says(name)[1]); i.style.transform = `scaleX(${Math.max(0, Math.min(1, (n ?? 0) / (top ?? red().top)))})`; i.style.background = name === "Engine speed" ? revColor((n ?? 0) / red().red) : tint(name); } }
+
+/* A row of lights that follows the engine speed all the way up to its limit. */
+const SHIFT = 32, lights = Array.from({ length: SHIFT }, (_, i) => { const l = make("i"); l.style.setProperty("--c", revColor((i + 1) / SHIFT)); return l; }); $("shift").append(...lights);
+function shift() { const n = current("Engine speed"), f = (n ?? 0) / red().red; lights.forEach((l, i) => l.classList.toggle("on", f * SHIFT > i + .5)); $("shift").classList.toggle("flash", f >= 1); }
 
 /* ---------- where the display is ---------- */
 const codriver = new CoDriver(() => dress(wanted)); document.body.append(codriver.el);
@@ -40,7 +45,7 @@ async function mount() {
   catch (error) { console.warn("The cockpit cannot be shown here.", error); $("cockpit").replaceChildren(); cockpit = null; wanted = "simple"; dress("simple"); }
 }
 function fit() {
-  const d = $("display").style; if (cockpit) { cockpit.resize(); const s = cockpit.screen(); d.cssText = `left:${s.x}px;top:${s.y}px;width:${s.width}px;height:${s.height}px;border-radius:${s.radius}px`; } else d.cssText = "";
+  const d = $("display").style; if (cockpit) { cockpit.resize(); const s = cockpit.screen(); d.cssText = `left:${s.x}px;top:${s.y}px;width:${s.width}px;height:${s.height}px;border-radius:${s.radius}px;--lx:${innerWidth / 2 - s.x + s.unit}px;--lw:${2.94 * s.unit}px;--ly:${innerHeight / 2 - s.y - $("screen").offsetTop}px`; } else d.cssText = "";
   views[0].disabled = !roomy(); views[0].title = roomy() ? "" : "Needs a larger window"; screens[screen].resize?.(); refresh();
 }
 function look() { document.documentElement.dataset.theme = mode === "simple" && load("light", false) ? "light" : "dark"; put($("light"), load("light", false) ? "Dark" : "Light"); screens[0].engine.theme(document.documentElement.dataset.theme === "light" ? "studio" : "race"); }
@@ -78,7 +83,7 @@ let last = performance.now(), due = 0;
 function tick(t) {
   const dt = Math.min(.1, (t - last) / 1000); last = t; advance(dt); codriver.track();
   if (t > due) { due = t + 200; refresh(); }
-  if (mode === "codriver") codriver.frame(dt); else screens[screen].frame?.(dt);
+  if (mode === "codriver") codriver.frame(dt); else { shift(); screens[screen].frame?.(dt); }
   if (cockpit) { const r = red(), k = `${r.top} ${r.red}`; if (k !== scale) { scale = k; cockpit.configure(r); } cockpit.set({ rpm: current("Engine speed"), boost: number("boost", current), fuel: current("Fuel rate"), coolant: current("Coolant temperature"), oil: current("Oil temperature") }); cockpit.frame(dt); }
   requestAnimationFrame(tick);
 }

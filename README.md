@@ -18,7 +18,7 @@
 
 <p align="center">
   <img src="docs/images/cockpit.jpg" alt="The cockpit: five live dials in a carbon dashboard, around a display with a moving 3D engine and its readings" width="920"><br>
-  <sub><i>The cockpit, watching a simulated car warm up. The engine moves with the readings.</i></sub>
+  <sub><i>The cockpit, watching a simulated car warm up. The engine moves with the readings, and the rev needle changes colour on its way to the limit.</i></sub>
 </p>
 
 > **Status: early, and a hobby.** Reading and watching have been tried on one real car, a 1.5 turbo diesel, parked,
@@ -161,4 +161,4 @@ Readable, not open source: see [LICENSE](LICENSE). These parts belong to others 
 |---|---|---|
 | [`cars_data/obdb`](src/dipstick/cars_data/obdb) | [OBDb](https://github.com/OBDb) and its contributors | CC BY-SA 4.0 |
 | [`web/vendor/three.js`](src/dipstick/web/vendor) | [three.js](https://threejs.org) | MIT |
-| [`web/cockpit/saira.woff2`](src/dipstick/web/cockpit) | [Saira](https://github.com/Omnibus-Type/Saira) | SIL Open Font License 1.1 |
+| [`web/vendor/mona-sans*`](src/dipstick/web/vendor) | [Mona Sans](https://github.com/github/mona-sans) | SIL Open Font License 1.1 |

@@ -15,6 +15,13 @@ export function lamps(rpm, red) {
   return { lit: Math.max(0, Math.min(1, (rpm / red - .7) / .3)), flash: rpm >= red };
 }
 
+/* The colour of the rev needle, from how near the limit it is: blue, green, amber, orange, red. */
+const REVS = [[0, 47, 155, 255], [.3, 34, 190, 255], [.45, 40, 224, 150], [.62, 255, 190, 40], [.82, 255, 112, 24], [1, 255, 30, 34]];
+export function revColor(f) {
+  const v = Math.max(0, Math.min(1, f)), i = Math.max(1, REVS.findIndex(s => v <= s[0])), a = REVS[i - 1], b = REVS[i], k = (v - a[0]) / (b[0] - a[0]);
+  return `rgb(${[1, 2, 3].map(n => Math.round(a[n] + (b[n] - a[n]) * k)).join(", ")})`;
+}
+
 const GAP = 10; // seconds without a reading after which nothing is assumed
 export class Trip {
   constructor() { this.km = 0; this.litres = null; this.seconds = 0; this.last = null; }

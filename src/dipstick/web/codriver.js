@@ -1,7 +1,7 @@
 /* A full-screen view for a phone or tablet on the dash: large gauges, and words only when they matter. */
 import { codes, current, get, label, live, now, number, page, red, series, stale, text, unit } from "./data.js";
 import { button, keep, load, make, put, svg } from "./dom.js";
-import { Trip, lamps, note } from "./drive.js";
+import { Trip, lamps, note, revColor } from "./drive.js";
 import { fmt } from "./meaning.js";
 import { tint } from "./overview.js";
 
@@ -20,7 +20,7 @@ class Gauge {
   }
   move(dt) {
     const { name, min, max, k, digits } = this.o, v = number(name, current); this.el.classList.toggle("unknown", v === null); put(this.value, this.big ? text1(this.big) : v === null ? "–" : fmt(v, digits)); if (v === null) { this.shown = null; this.fill.style.strokeDasharray = "0 2"; return; }
-    this.shown = this.shown === null ? v : this.shown + (v - this.shown) * Math.min(1, dt * 7); const f = Math.max(0, Math.min(1, (this.shown * k - min) / (max - min))); this.fill.style.strokeDasharray = `${f} 2`; this.fill.style.stroke = name === "Engine speed" ? "var(--cold)" : tint(name); this.needle.setAttribute("transform", `rotate(${FROM + f * TURN})`);
+    this.shown = this.shown === null ? v : this.shown + (v - this.shown) * Math.min(1, dt * 7); const f = Math.max(0, Math.min(1, (this.shown * k - min) / (max - min))); this.fill.style.strokeDasharray = `${f} 2`; const colour = name === "Engine speed" ? revColor(this.shown / red().red) : tint(name); this.fill.style.stroke = colour; this.needle.style.setProperty("--rev", name === "Engine speed" ? colour : "#fff"); this.needle.setAttribute("transform", `rotate(${FROM + f * TURN})`);
     if (this.peak === null || f >= this.peak.f) this.peak = { f, age: 0 }; else if ((this.peak.age += dt) > 6) this.peak.f = Math.max(f, this.peak.f - dt * .3); this.mark.setAttribute("d", `M${spot(this.peak.f, R - 14).join()}L${spot(this.peak.f, R + 14).join()}`);
   }
 }

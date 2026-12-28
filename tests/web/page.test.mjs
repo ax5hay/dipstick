@@ -1,7 +1,7 @@
 // The page's logic: what the numbers mean, and moving through a recording. Run with `node --test tests/web/`.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Trip, lamps, note } from "../../src/dipstick/web/drive.js";
+import { Trip, lamps, note, revColor } from "../../src/dipstick/web/drive.js";
 import { makersOwn, meaning } from "../../src/dipstick/web/codes.js";
 import { computers, faults, options, phases } from "../../src/dipstick/web/result.js";
 import { PARTS, READINGS, SETS, derive, describe, explain, groups, limits, show, verdict } from "../../src/dipstick/web/meaning.js";
@@ -94,6 +94,11 @@ test("the co-driver tells you to stop only when you must", () => {
   assert.equal(note(car({ "Oil temperature": 40, "Engine speed": 3200 }), []).level, "tip");
 });
 test("the co-driver does not say all is well when readings are missing", () => assert.equal(note(() => null, []).level, "wait"));
+test("the rev colour goes from blue through amber to red at the limit", () => {
+  const rgb = f => revColor(f).match(/\d+/g).map(Number), [idle, mid, limit] = [rgb(.18), rgb(.62), rgb(1)];
+  assert.ok(idle[2] > idle[0]); assert.ok(mid[0] > mid[1] && mid[1] > mid[2]); assert.ok(limit[0] > 230 && limit[1] < 60);
+  assert.deepEqual(rgb(1.3), limit); assert.deepEqual(rgb(-1), rgb(0)); assert.notDeepEqual(rgb(.3), rgb(.4));
+});
 test("shift lamps come on towards the limit and flash at it", () => {
   assert.deepEqual(lamps(1000, 4500), { lit: 0, flash: false }); assert.equal(lamps(4000, 4500).lit > 0.4, true); assert.deepEqual(lamps(4600, 4500), { lit: 1, flash: true }); assert.deepEqual(lamps(null, 4500), { lit: 0, flash: false });
 });

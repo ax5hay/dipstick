@@ -39,9 +39,12 @@ adapter. *Simulated* means made-up cars and recordings only.
 
 | View | What it is |
 |---|---|
-| **Cockpit** | A carbon dashboard with five live dials around one large display |
+| **Cockpit** | A carbon dashboard with five live dials around one large display. A gear train turns behind the rev counter |
 | **Simple** | The same screens and the same data without the dashboard, dark or light. Works in small windows |
 | **Co-driver** | Full screen for a device on the dash: large gauges, and words only when they matter |
+
+In all three, the rev colour goes from blue through green and amber to red as the engine nears its limit. Cockpit and
+Simple also have a row of lights that does the same.
 
 Co-driver has four faces (Drive, Boost, Heat, Trip), a shift light with a limit you set, peak marks on the gauges, a
 mirrored head-up picture for the windscreen, and a dim setting. A hot engine or a new fault takes over the screen. Its

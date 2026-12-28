@@ -18,12 +18,12 @@ export class Overview {
     this.canvas = make("canvas"); this.canvas.setAttribute("aria-hidden", "true");
     const list = make("nav", "parts"); list.setAttribute("aria-label", "Parts of the engine");
     for (const [name, p] of Object.entries(PARTS)) { const v = make("b"), u = make("small"), b = button("", "", () => this.choose(this.part === name ? "all" : name)); b.append(make("span", "", p.title), v, u); list.append(b); this.rows[name] = { b, v, u }; }
-    this.el = make("div", "view overview", make("div", "side", this.whole, this.detail), make("div", "engine", this.canvas), list);
+    this.el = make("div", "view overview", make("div", "side", this.whole, this.detail), this.stage = make("div", "engine", make("div", "livery"), this.canvas), list);
     this.engine = new Engine(this.canvas, part => this.choose(part)); this.engine.theme("race"); this.choose("all");
   }
   resize() { if (this.canvas.clientWidth) this.engine.resize(); }
   choose(name) {
-    this.part = name; this.engine.focus(name); const whole = name === "all"; this.whole.hidden = !whole; this.detail.hidden = whole;
+    this.part = name; this.engine.focus(name); const whole = name === "all"; this.whole.hidden = !whole; this.stage.classList.toggle("close", !whole); this.detail.hidden = whole;
     for (const [n, { b }] of Object.entries(this.rows)) b.setAttribute("aria-pressed", n === name);
     if (!whole) { const p = PARTS[name]; put(this.name, p.title); put(this.about, describe(name, get)); this.rest.replaceChildren(...p.rest.filter(r => get(r) !== null).map(r => { const d = make("div", "", make("dt", "", label(r)), make("dd")); d.dataset.name = r; return d; })); }
     this.refresh();

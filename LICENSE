@@ -1,0 +1,45 @@
+dipstick License
+
+dipstick is mine: Akshay Bajpai (https://akshaybajpai.com) made it, and the
+code, the design and the name belong to me. The source is out in the open so
+you can see exactly what it does. That makes it readable, not open source.
+
+What you're welcome to do
+
+- Read the code, run it on your own car, and tinker with your own copy.
+- Send me a fix or an idea. If you do, you're saying it's yours to give and
+  I'm free to use it however I like.
+
+What needs a yes from me first
+
+- Copying, re-uploading, selling or bundling dipstick, changed or not.
+- Publishing your own version of it, or something built from it.
+- Using the name or the artwork for anything else.
+
+Ask through https://akshaybajpai.com. I'm reasonable.
+
+Wherever the code is hosted (GitHub, say), that site's own terms may let its
+users view and fork the repository there. This license adds nothing to those
+terms beyond what is written above.
+
+The part where I'm careful
+
+dipstick only asks your car questions. It is still something plugged into a
+car, through an adapter I didn't make. Use it parked. Its readings can be
+wrong or missing, so don't rely on them to decide whether a car is safe to
+drive; that's a mechanic's job.
+
+So: you use dipstick at your own risk. I'm not responsible for anything that
+happens because you used it, or couldn't.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NON-INFRINGEMENT. TO THE FULLEST EXTENT THE LAW ALLOWS, THE
+AUTHOR IS NOT LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+Some parts were made by others and keep their own licences, which the README
+lists. What is written above does not limit what those allow.
+
+dipstick isn't made by, affiliated with or endorsed by any car maker or Elm
+Electronics. Their names and trademarks are theirs.

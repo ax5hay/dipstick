@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" role="img" aria-labelledby="t d">
+  <title id="t">dipstick</title>
+  <desc id="d">An oil dipstick lying across a dark sheet, wet with amber oil up to a mark between low and full.</desc>
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9d4c8"/><stop offset=".45" stop-color="#a8a294"/><stop offset="1" stop-color="#6f6a5f"/>
+    </linearGradient>
+    <linearGradient id="oil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3bd5c"/><stop offset=".5" stop-color="#d9962e"/><stop offset="1" stop-color="#8f5a14"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="260" rx="18" fill="#1b1916"/>
+  <g font-family="-apple-system, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif">
+    <text x="56" y="98" font-size="54" font-weight="650" letter-spacing="-2" fill="#f1ece0">dipstick</text>
+    <text x="58" y="134" font-size="18" fill="#a39c8d">Pull it out, read the level, put it back.</text>
+    <text x="824" y="98" font-size="14" text-anchor="end" fill="#a39c8d">Reads your car over OBD-II.</text>
+    <text x="824" y="120" font-size="14" text-anchor="end" fill="#a39c8d">Says what it found.</text>
+  </g>
+  <!-- ring handle, rod, blade -->
+  <circle cx="84" cy="196" r="20" fill="none" stroke="#d9962e" stroke-width="8"/>
+  <rect x="106" y="190" width="22" height="12" rx="3" fill="#d9962e"/>
+  <rect x="128" y="193.5" width="440" height="5" fill="url(#steel)"/>
+  <path d="M568 193.5 L584 187 H812 Q824 187 824 196 Q824 205 812 205 H584 L568 198.500 Z" fill="url(#steel)"/>
+  <!-- the oil film, from the tip up to the level -->
+  <path d="M676 187 H812 Q824 187 824 196 Q824 205 812 205 H670 Q680 200 673 196 Q668 191 676 187 Z" fill="url(#oil)"/>
+  <!-- the crosshatched range between low and full -->
+  <g stroke="#1b1916" stroke-opacity=".55" stroke-width="1.6">
+    <path d="M640 188 l16 16 M656 188 l16 16 M672 188 l16 16 M688 188 l16 16 M704 188 l16 16 M720 188 l16 16 M736 188 l16 16"/>
+    <path d="M656 188 l-16 16 M672 188 l-16 16 M688 188 l-16 16 M704 188 l-16 16 M720 188 l-16 16 M736 188 l-16 16 M752 188 l-16 16"/>
+  </g>
+  <g stroke="#1b1916" stroke-width="3"><path d="M636 187 V205 M756 187 V205"/></g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" fill="#a39c8d" text-anchor="middle">
+    <text x="636" y="226">FULL</text><text x="756" y="226">LOW</text>
+  </g>
+</svg>

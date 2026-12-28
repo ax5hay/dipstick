@@ -1,0 +1,12 @@
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule: {interval: weekly}
+    open-pull-requests-limit: 5
+    ignore:
+      # Held at 3.x: the 4.x releases do not build (see the interop group in pyproject.toml).
+      - dependency-name: elm327-emulator
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly}

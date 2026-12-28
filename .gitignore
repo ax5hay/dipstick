@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+
+# Scans describe one real car. They stay on this machine.
+/scans/
+
+.DS_Store
+.idea/
+.vscode/
+.claude/worktrees/
+.claude/settings.local.json
+
+# Screenshots taken while checking pages
+.playwright-mcp/

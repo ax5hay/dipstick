@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>dipstick</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='11' r='7' fill='none' stroke='%23ff7a2f' stroke-width='5'/><path d='M16 18v12' stroke='%23ff7a2f' stroke-width='5'/></svg>">
+<link rel="preload" href="/cockpit/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body data-mode="simple">
+<div id="cockpit" aria-hidden="true"></div>
+<main id="display">
+  <header>
+    <nav id="tabs" aria-label="Screens"></nav>
+    <p id="state" role="status"></p>
+    <div class="source"><button id="source" type="button" aria-expanded="false">Your car</button><div id="sources" hidden></div></div>
+    <div id="modes" class="seg" role="group" aria-label="View"></div>
+    <button id="light" type="button" class="quiet">Light</button>
+  </header>
+  <section id="instruments" aria-label="Instruments"></section>
+  <div id="screen"></div>
+  <footer id="player" hidden>
+    <button id="play" type="button" class="act">Pause</button><span id="clock"></span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the recording">
+    <span id="length"></span><button id="speed" type="button" class="quiet" aria-label="Playback speed">1×</button>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+name: Something went wrong
+description: A scan that failed, or a reading that looks wrong
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: {required: true}
+  - type: input
+    id: car
+    attributes:
+      label: Car
+      description: Make, model, engine and year. Leave out the VIN and number plate.
+  - type: input
+    id: adapter
+    attributes:
+      label: Adapter
+      description: Its name, and the Adapter line from the report.
+  - type: textarea
+    id: transcript
+    attributes:
+      label: The part of the transcript that matters
+      description: From the saved scan. If you used --vin, remove the reply to 0902 first.
+      render: text
